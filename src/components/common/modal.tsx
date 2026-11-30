@@ -35,7 +35,7 @@ export function Modal({
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 h-dvh bg-black/20 transition-opacity duration-150" />
         <Dialog.Popup
-          className={`fixed top-1/2 left-1/2 -mt-8 flex flex-col max-w-[calc(100vw-3rem)] -translate-x-1/2 -translate-y-1/2 bg-white shadow-md transition-[scale,opacity] duration-100 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 p-4 rounded-lg w-full ${widthClasses[width]}`}
+          className={`fixed top-1/2 left-1/2 -mt-8 flex flex-col max-w-[calc(100vw-3rem)] -translate-x-1/2 -translate-y-1/2 bg-white shadow-md transition-[scale,opacity] duration-100 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 p-4 px-8 rounded-lg w-full ${widthClasses[width]}`}
         >
           <div className="w-full flex items-start justify-between">
             <div className="flex flex-col gap-1">
@@ -52,7 +52,7 @@ export function Modal({
               <X size={18} />
             </Dialog.Close>
           </div>
-          <div className="flex flex-col space-y-4 ">{children}</div>
+          <div className="flex flex-col space-y-4">{children}</div>
           {footer && <div className="mt-4">{footer}</div>}
         </Dialog.Popup>
       </Dialog.Portal>
