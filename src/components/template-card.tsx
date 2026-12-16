@@ -10,27 +10,25 @@ export function TemplateCard({
   onSelect: () => void
 }) {
   return (
-    <div
-      className="w-4/5 lg:w-1/3 shrink-0 flex flex-col gap-4 cursor-pointer snap-center"
+    <button
+      type="button"
+      aria-pressed={isSelected}
+      className="w-4/5 lg:w-1/3 shrink-0 flex flex-col gap-4 text-left snap-center rounded-card"
       onClick={onSelect}
     >
       <img
         src={template.image}
         alt={template.label}
-        className={`sm:w-4/5 aspect-auto rounded-sm transition-all duration-200 ${
+        className={`sm:w-4/5 aspect-auto rounded-card transition-[box-shadow,scale] duration-(--duration-base) ease-out-quint ${
           isSelected
-            ? 'ring-2 ring-offset-2 ring-black scale-[1.02]'
-            : 'ring-1 ring-transparent hover:ring-gray-300'
+            ? 'ring-2 ring-offset-2 ring-offset-canvas ring-primary scale-[1.02]'
+            : 'ring-1 ring-border hover:ring-border-strong'
         }`}
       />
       <div className="flex flex-col">
-        <span className="text-lg font-semibold text-start">
-          {template.label}
-        </span>
-        <span className="text-xs text-accent text-start">
-          {template.subText}
-        </span>
+        <span className="text-heading-4 font-semibold">{template.label}</span>
+        <span className="text-xs text-accent">{template.subText}</span>
       </div>
-    </div>
+    </button>
   )
 }
