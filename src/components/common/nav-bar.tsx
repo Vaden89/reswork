@@ -1,25 +1,16 @@
-import { Link, useLocation } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { ProfileCard } from '../user/profile-card'
 import { desktopMenu } from '#/data/constants/menu'
 import { MobileMenu } from '../nav/mobile-menu'
-import { Button } from './button'
+import { buttonStyles } from './button'
 import { useAuth } from '#/context/auth.context'
 
 export const NavBar = () => {
-  const { pathname } = useLocation()
-  const fullWidth =
-    pathname.startsWith('/builder/') &&
-    !pathname.startsWith('/builder/templates')
-
   return (
-    <nav className="w-full flex justify-center">
-      <div
-        className={`w-full flex items-center justify-between py-4 px-3  border-b border-b-border  ${fullWidth ? 'sm:px-8' : 'max-w-6xl xl:px-0'}`}
-      >
-        <Link to="/">
-          <h1 className="text-3xl font-semibold sm:font-medium">
-            Res<span className="text-accent">work</span>
-          </h1>
+    <nav className="w-full border-b border-border">
+      <div className="page-container h-nav flex items-center justify-between">
+        <Link to="/" className="text-heading-3 font-semibold">
+          Reswork
         </Link>
         <DesktopMenu />
         <div className="flex items-center gap-2 relative">
@@ -40,11 +31,14 @@ function AuthActions() {
 
   return (
     <div className="hidden sm:flex items-center gap-4">
-      <Link to="/login">
-        <button className="nav-link text-sm text-secondary">Log in</button>
+      <Link
+        to="/login"
+        className="nav-link text-sm text-secondary hover:text-primary"
+      >
+        Log in
       </Link>
-      <Link to="/sign-up">
-        <Button text="SIGN UP" className="py-1.5 px-4" />
+      <Link to="/sign-up" className={buttonStyles({ size: 'sm' })}>
+        Sign up
       </Link>
     </div>
   )
@@ -52,10 +46,16 @@ function AuthActions() {
 
 function DesktopMenu() {
   return (
-    <div className="hidden sm:flex items-center gap-4 text-sm font-normal text-secondary">
+    <div className="hidden sm:flex items-center gap-6 text-sm text-secondary">
       {desktopMenu.map((link) => (
-        <Link key={link.label} to={link.path}>
-          <button className="nav-link">{link.label}</button>
+        <Link
+          key={link.label}
+          to={link.path}
+          className="nav-link hover:text-primary transition-colors"
+          activeOptions={{ exact: true }}
+          activeProps={{ className: 'text-primary' }}
+        >
+          {link.label}
         </Link>
       ))}
     </div>
