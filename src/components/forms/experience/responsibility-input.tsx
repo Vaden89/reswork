@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { FormField, FormTextarea } from '../../common/form'
-import { Sparkles, Trash2 } from 'lucide-react'
+import { FormTextarea } from '../../common/form'
+import { Sparkles } from 'lucide-react'
+import { RemoveButton } from '#/components/common/remove-button'
+import { Tooltip } from '#/components/common/delete-card-btn'
 import * as AiService from '#/services/ai.service'
 import type { WorkExperience } from '#/types/template.type'
 import { RefineResponsibilitySkeleton } from './refine-responsibility-skeleton'
@@ -95,13 +97,13 @@ export function ResponsibilityInput({
     <div className="space-y-1">
       <div className="flex items-start gap-2">
         {isTyping ? (
-          <div className="noscroll flex flex-1 items-start border border-border bg-white py-1 ai-typing-glow">
+          <div className="noscroll flex flex-1 items-start rounded-control border border-border bg-surface py-2 ai-typing-glow">
             <textarea
               ref={typingInputRef}
               readOnly
               value={value}
               rows={1}
-              className="noscroll min-h-18 field-sizing-content min-w-0 flex-1 resize-none bg-transparent px-4 outline-none caret-transparent"
+              className="noscroll min-h-16 field-sizing-content min-w-0 flex-1 resize-none bg-transparent px-4 outline-none caret-transparent"
             />
             <div className="flex shrink-0 items-center gap-1 px-2 pt-1">
               <span className="ai-cursor" />
@@ -119,23 +121,20 @@ export function ResponsibilityInput({
               <button
                 type="button"
                 onClick={handleReqRefinement}
-                className="group relative flex items-center justify-center disabled:text-secondary"
+                className="group relative flex size-7 items-center justify-center rounded-control text-secondary transition-colors hover:bg-accent-soft hover:text-accent"
                 aria-label="Refine with AI"
               >
-                <div className="pointer-events-none absolute bottom-full left-1/2 mb-2 flex -translate-x-1/2 translate-y-1 scale-95 items-center justify-center rounded-lg bg-tertiary px-3 py-1 text-border opacity-0 shadow-md transition-all duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100">
-                  <span className="whitespace-nowrap text-xs">
-                    {isAuthenticated ? 'Refine with AI' : 'Login to refine'}
-                  </span>
-                  <span className="absolute left-1/2 top-full size-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-tertiary" />
-                </div>
+                <Tooltip
+                  label={
+                    isAuthenticated ? 'Refine with AI' : 'Log in to refine'
+                  }
+                />
                 <Sparkles size={16} />
               </button>
             }
           />
         )}
-        <button type="button" onClick={onRemove} className="text-red-500 mt-2">
-          <Trash2 size={18} />
-        </button>
+        <RemoveButton label="Remove responsibility" onClick={onRemove} />
       </div>
     </div>
   )

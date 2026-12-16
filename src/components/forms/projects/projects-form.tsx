@@ -1,6 +1,8 @@
-import { Plus } from 'lucide-react'
+import {
+  FormSectionHeader,
+  FormSubsectionHeader,
+} from '#/components/forms/form-section-header'
 import { useEffect } from 'react'
-import { Button } from '../../common/button'
 import { ProjectCard } from '../../project-card'
 import type { Project } from '#/types/template.type'
 import type { FormProps } from '#/types/section-forms.type'
@@ -36,23 +38,16 @@ export function ProjectsForm({ resumeData, dispatch }: FormProps) {
 
   return (
     <>
-      <div className="flex flex-col pb-5 border-b border-border">
-        <span className="text-4xl font-semibold">Projects</span>
-        <p className="text-sm text-secondary">
-          Showcase your most impactful work and personal projects.
-        </p>
-      </div>
+      <FormSectionHeader
+        title="Projects"
+        description="Showcase your most impactful work and personal projects."
+      />
       <div className="w-full flex flex-col gap-4 mt-5">
-        <div className="w-full flex items-center justify-between">
-          <span className="text-2xl font-medium">Projects</span>
-          <Button
-            text="Add Project"
-            variants="ghost"
-            icon={<Plus size={20} />}
-            iconPosition="left"
-            onClick={addProject}
-          />
-        </div>
+        <FormSubsectionHeader
+          title="Projects"
+          addLabel="Add Project"
+          onAdd={addProject}
+        />
         {projects.map((proj, i) => (
           <ProjectCard
             key={i}

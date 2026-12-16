@@ -27,7 +27,6 @@ export function FormNavigation({
           text="Back"
           variants="ghost"
           iconPosition="left"
-          className="py-2"
           icon={<ArrowLeft size={18} />}
           onClick={() => setActiveSection(prev.id)}
         />
@@ -37,14 +36,12 @@ export function FormNavigation({
       {next ? (
         <Button
           text="Next"
-          className="py-2"
           icon={<ArrowRight size={18} />}
           onClick={() => setActiveSection(next.id)}
         />
       ) : (
         <Button
           text="Preview"
-          className="py-2"
           icon={<Eye size={18} />}
           onClick={() => setIsPreviewVisible(true)}
         />

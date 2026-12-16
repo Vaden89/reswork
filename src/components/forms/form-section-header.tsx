@@ -1,7 +1,6 @@
 import { Plus } from 'lucide-react'
 import { Button } from '#/components/common/button'
 
-/** Title block at the top of every editor section. */
 export function FormSectionHeader({
   title,
   description,
@@ -17,7 +16,6 @@ export function FormSectionHeader({
   )
 }
 
-/** Sub-heading with an optional "Add …" action, used above repeatable cards. */
 export function FormSubsectionHeader({
   title,
   addLabel,

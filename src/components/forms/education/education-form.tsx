@@ -1,6 +1,8 @@
+import {
+  FormSectionHeader,
+  FormSubsectionHeader,
+} from '#/components/forms/form-section-header'
 import { useEffect } from 'react'
-import { Button } from '../../common/button'
-import { Plus } from 'lucide-react'
 import type { Education } from '#/types/template.type'
 import type { FormProps } from '#/types/section-forms.type'
 import { EducationCard } from './education-card'
@@ -25,23 +27,16 @@ export const EducationForm = ({ resumeData, dispatch }: FormProps) => {
 
   return (
     <>
-      <div className="flex flex-col pb-5 border-b border-border">
-        <span className="text-4xl font-semibold">Education</span>
-        <p className="text-sm text-secondary">
-          Add your academic background starting with the most recent.
-        </p>
-      </div>
+      <FormSectionHeader
+        title="Education"
+        description="Add your academic background starting with the most recent."
+      />
       <div className="w-full flex flex-col gap-4 mt-5">
-        <div className="w-full flex items-center justify-between">
-          <span className="text-2xl font-medium">Degrees</span>
-          <Button
-            text="Add Degree"
-            variants="ghost"
-            icon={<Plus size={20} />}
-            iconPosition="left"
-            onClick={addEducation}
-          />
-        </div>
+        <FormSubsectionHeader
+          title="Degrees"
+          addLabel="Add Degree"
+          onAdd={addEducation}
+        />
         {education.map((edu, i) => (
           <EducationCard
             key={i}

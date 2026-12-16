@@ -1,4 +1,4 @@
-import { Trash2, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { FormField } from '../../common/form'
 import { Button } from '../../common/button'
 import type { WorkExperience } from '#/types/template.type'
@@ -25,7 +25,7 @@ export function WorkExperienceCard({
   onRemoveResponsibility,
 }: WorkExperienceCardProps) {
   return (
-    <div className="w-full p-4 border border-border flex flex-col gap-4 relative">
+    <div className="w-full p-4 border border-border rounded-card bg-surface flex flex-col gap-4 relative">
       <div className="w-full flex items-start gap-2">
         <div className="flex-1 grid grid-cols-2 gap-4">
           <FormField
@@ -72,7 +72,7 @@ export function WorkExperienceCard({
         />
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-sm">Responsibilities</span>
+        <span className="text-sm font-medium">Responsibilities</span>
         <div className="flex flex-col gap-2">
           {exp.responsibilities.map((rsp, j) => (
             <ResponsibilityInput
@@ -87,6 +87,8 @@ export function WorkExperienceCard({
         <Button
           text="Add Responsibility"
           variants="ghost"
+          size="sm"
+          className="-ml-3"
           icon={<Plus size={16} />}
           iconPosition="left"
           onClick={onAddResponsibility}
