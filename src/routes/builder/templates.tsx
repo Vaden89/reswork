@@ -54,12 +54,10 @@ function RouteComponent() {
 
   return (
     <main className="w-full flex flex-col justify-center items-center">
-      <section className="w-full max-w-6xl px-4 sm:px-8 xl:px-0 pt-10 sm:py-10 min-[1440px]:py-20">
+      <section className="page-container py-8 sm:py-12 min-[1440px]:py-20">
         <div className="flex flex-col gap-2">
-          <h2 className="text-4xl 2xl:text-6xl font-semibold">
-            Template Gallery
-          </h2>
-          <p className="text-secondary 2xl:text-lg">
+          <h1 className="text-heading-1 font-semibold">Template Gallery</h1>
+          <p className="text-secondary text-body-lg">
             Select a foundation for your professional narrative. Our minimalist,
             editorially-structured <br className="hidden lg:block" /> layouts
             ensure your content remains the focal point.
@@ -82,13 +80,17 @@ function RouteComponent() {
         <div className="w-full flex items-center justify-between px-2 my-4 lg:mb-0">
           <div className="flex gap-2">
             <Button
+              size="icon"
+              variants="outline"
+              aria-label="Previous templates"
               onClick={() => handleScroll('left')}
-              className="py-2 px-3"
               icon={<ArrowLeftIcon size={16} />}
             />
             <Button
+              size="icon"
+              variants="outline"
+              aria-label="Next templates"
               onClick={() => handleScroll('right')}
-              className="py-2 px-3"
               icon={<ArrowRightIcon size={16} />}
             />
           </div>

@@ -1,7 +1,7 @@
 import { useResume } from '#/hooks/use-resumes'
 import { useDebounce } from '#/hooks/use-debounce'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '#/components/common/button'
+import { buttonStyles } from '#/components/common/button'
 import { FileText, LayoutGrid } from 'lucide-react'
 import { FormField } from '#/components/common/form'
 import { useResumeData } from '#/hooks/use-resume-data'
@@ -59,19 +59,21 @@ function RouteComponent() {
 
   if (!resume)
     return (
-      <div className="flex-1 flex flex-col gap-3 items-center justify-center">
-        <FileText size={64} />
-        <span className="text-2xl font-semibold">Resume Not Found</span>
-        <p className="text-sm text-secondary text-center">
-          The document you're trying to access does not exist cause the id
-          provided is invalid, or has been deleted.
+      <div className="page-container flex-1 flex flex-col gap-3 items-center justify-center text-center">
+        <div className="mb-2 rounded-card bg-surface-muted p-5 text-secondary">
+          <FileText size={40} />
+        </div>
+        <h1 className="text-heading-3 font-semibold">Resume not found</h1>
+        <p className="max-w-md text-sm text-secondary">
+          This document doesn't exist. The link may be wrong, or the resume has
+          been deleted.
         </p>
-        <Link to="/builder/templates">
-          <Button
-            text="Browse Templates"
-            icon={<LayoutGrid size={16} />}
-            className="py-2"
-          />
+        <Link
+          to="/builder/templates"
+          className={buttonStyles({ className: 'mt-3' })}
+        >
+          <LayoutGrid size={16} />
+          Browse templates
         </Link>
       </div>
     )
