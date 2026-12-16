@@ -15,15 +15,6 @@ const ToastContext = createContext<ToastContextProps>({
   error: () => {},
 })
 
-export function useToast() {
-  const ctx = useContext(ToastContext)
-
-  if (!ctx) {
-    throw new Error('useToast() must be used withing a <ToastProvider/>')
-  }
-  return ctx
-}
-
 export function ToastProvider({ children }: { children: ReactNode }) {
   const toastManager = Toast.createToastManager()
 
@@ -59,16 +50,16 @@ function ToastPortal() {
   const { toasts } = Toast.useToastManager()
 
   const baseStyling =
-    'flex h-full items-center gap-4 p-3 overflow-hidden transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100 bg-white shadow-md'
+    'flex h-full items-center gap-4 px-4 py-3 overflow-hidden rounded-overlay border border-border bg-surface shadow-popover transition-opacity duration-(--duration-base) ease-out-quint data-behind:opacity-0 data-expanded:opacity-100'
 
   return (
     <Toast.Portal>
-      <Toast.Viewport className="fixed top-7 right-0 bottom-auto left-0 z-1 mx-auto w-[calc(100vw-2rem)] max-w-90">
+      <Toast.Viewport className="fixed top-7 right-0 bottom-auto left-0 z-(--z-toast) mx-auto w-[calc(100vw-2rem)] max-w-90">
         {toasts.map((toast) => {
           const styling = cn(
             baseStyling,
-            toast.type === 'error' && ' rounded-md text-warning',
-            toast.type === 'success' && ' rounded-md text-success',
+            toast.type === 'error' && 'text-danger',
+            toast.type === 'success' && 'text-success',
           )
           return (
             <Toast.Root
@@ -95,4 +86,13 @@ function ToastPortal() {
       </Toast.Viewport>
     </Toast.Portal>
   )
+}
+
+export function useToast() {
+  const ctx = useContext(ToastContext)
+
+  if (!ctx) {
+    throw new Error('useToast() must be used withing a <ToastProvider/>')
+  }
+  return ctx
 }
