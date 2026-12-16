@@ -51,11 +51,11 @@ export function LoginForm() {
 
   return (
     <form
-      className=" px-4 lg:w-2/3 space-y-4 text-center"
+      className="px-4 flex flex-col gap-4 text-center"
       onSubmit={handleSubmit}
     >
-      <h1 className="text-5xl font-medium leading-[80%]">Welcome back!</h1>
-      <p className="text-secondary text-sm">
+      <h1 className="text-heading-1 font-semibold">Welcome back!</h1>
+      <p className="-mt-2 mb-2 text-secondary text-sm">
         Your work experience, your resume, your professional history all in one
         place.
       </p>
@@ -65,20 +65,22 @@ export function LoginForm() {
         type={isPasswordVisible ? 'text' : 'password'}
         label="Password"
         extra={
-          <span
-            className="text-secondary"
+          <button
+            type="button"
+            aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
+            className="flex text-secondary hover:text-primary"
             onClick={() => setIsPasswordVisible((prev) => !prev)}
           >
             {isPasswordVisible ? <EyeOff size={18} /> : <Eye size={18} />}
-          </span>
+          </button>
         }
         placeholder="Enter your password"
       />
 
       <Button
         type="submit"
-        text={isSubmitting ? 'Logging in...' : 'Login'}
-        className="w-full py-2"
+        text={isSubmitting ? 'Logging in…' : 'Login'}
+        className="w-full"
         disabled={isSubmitting}
       />
 
@@ -93,8 +95,4 @@ export function LoginForm() {
       </div>
     </form>
   )
-}
-
-function maskPassword(password: string): string {
-  return password.replace(/./g, '*')
 }
