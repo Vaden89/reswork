@@ -70,6 +70,7 @@ export function ResumeSectionSideBar({
       </div>
       <button
         type="button"
+        aria-label={isPreviewVisible ? 'Edit' : 'Preview'}
         onClick={() => setIsPreviewVisible(!isPreviewVisible)}
         className={`mt-auto lg:hidden w-full h-11 rounded-control flex items-center text-sm text-primary transition-colors hover:bg-surface-hover ${
           isOpen ? 'gap-3 px-4' : 'justify-center px-0'

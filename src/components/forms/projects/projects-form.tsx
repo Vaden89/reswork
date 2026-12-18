@@ -39,7 +39,7 @@ export function ProjectsForm({ resumeData, dispatch }: FormProps) {
   return (
     <>
       <FormSectionHeader
-        title="Projects"
+        title="Project List"
         description="Showcase your most impactful work and personal projects."
       />
       <div className="w-full flex flex-col gap-4 mt-5">

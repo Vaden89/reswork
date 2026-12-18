@@ -40,7 +40,7 @@ export function OptionCard({
         </div>
         <div>
           <span className="text-base font-semibold">{title}</span>
-          <p className="text-sm text-secondary">{description}</p>
+          <span className="text-sm block text-secondary">{description}</span>
         </div>
       </div>
       <div

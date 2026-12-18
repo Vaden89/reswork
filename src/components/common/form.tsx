@@ -35,6 +35,7 @@ export function FormField({
           className="h-full min-w-0 flex-1 bg-transparent px-4 outline-none"
           onChange={onChange}
           placeholder={placeholder}
+          aria-required={required}
           type={type}
         />
         {extra && (
@@ -70,6 +71,7 @@ export function FormTextarea({
           onChange={onChange}
           placeholder={placeholder}
           rows={1}
+          aria-required={required}
         />
         {extra && (
           <div className="shrink-0 self-start pr-3 pt-0.5">{extra}</div>
@@ -117,11 +119,7 @@ function FormLabel({ label, required = true, htmlFor }: FormLabelProps) {
   return (
     <label htmlFor={htmlFor} className="text-sm font-medium flex items-center">
       {label}
-      {required && (
-        <span aria-hidden="true" className="text-danger">
-          *
-        </span>
-      )}
+      {required && <span className="text-danger">*</span>}
     </label>
   )
 }
