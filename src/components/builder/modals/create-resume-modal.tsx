@@ -44,6 +44,8 @@ export function CreateResumeModal({
       : upload.state.status === 'ready')
 
   function handleOpenChange(nextOpen: boolean) {
+    if (!nextOpen && isSubmitting) return
+
     setOpen(nextOpen)
     if (nextOpen) return
 
@@ -114,7 +116,10 @@ export function CreateResumeModal({
               variants="ghost"
               text="Back"
               disabled={isSubmitting}
-              onClick={() => setView('choose-method')}
+              onClick={() => {
+                setView('choose-method')
+                setSubmitError(null)
+              }}
             />
           ) : (
             <Button
