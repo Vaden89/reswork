@@ -14,9 +14,8 @@ const avatarTones = [
 function getInitials(name: string) {
   return name
     .split(/\s+/)
-    .map((part) => part[0])
+    .map((part) => part.match(/\p{L}/u)?.[0] ?? '')
     .join('')
-    .replace(/[^A-Za-z]/g, '')
     .slice(0, 2)
     .toUpperCase()
 }
