@@ -8,7 +8,7 @@ export const Route = createFileRoute('/(auth)/sign-up')({
 function RouteComponent() {
   return (
     <div className="w-full h-dvh flex items-center justify-center">
-      <div className="w-full flex justify-center max-w-2xl">
+      <div className="w-full flex justify-center max-w-112.5">
         <SignupForm />
       </div>
     </div>

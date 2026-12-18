@@ -58,11 +58,11 @@ export function SignupForm() {
 
   return (
     <form
-      className="px-4 lg:w-2/3 space-y-4 text-center"
+      className="px-4 flex flex-col gap-4 text-center"
       onSubmit={handleSubmit}
     >
-      <h1 className="text-5xl font-medium leading-[80%]">Hey, There!</h1>
-      <p className="text-secondary text-sm">
+      <h1 className="text-heading-1 font-semibold">Hey, There!</h1>
+      <p className="-mt-2 mb-2 text-secondary text-sm">
         Welcome to reswork. Where you get to easily and freely manage and build
         out your resumes.
       </p>
@@ -77,19 +77,21 @@ export function SignupForm() {
         type={isPasswordVisible ? 'text' : 'password'}
         label="Password"
         extra={
-          <span
-            className="text-secondary"
+          <button
+            type="button"
+            aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
+            className="flex text-secondary hover:text-primary"
             onClick={() => setIsPasswordVisible((prev) => !prev)}
           >
             {isPasswordVisible ? <EyeOff size={18} /> : <Eye size={18} />}
-          </span>
+          </button>
         }
         placeholder="Enter your password"
       />
       <Button
         type="submit"
-        text={isSubmitting ? 'Registering...' : 'Register'}
-        className="w-full py-2"
+        text={isSubmitting ? 'Registering…' : 'Register'}
+        className="w-full"
         disabled={isSubmitting}
       />
 

@@ -1,6 +1,7 @@
 import { Button } from './common/button'
 import { FormField } from './common/form'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus } from 'lucide-react'
+import { RemoveButton } from './common/remove-button'
 import type { Project } from '#/types/template.type'
 import { DeleteCardBtn } from './common/delete-card-btn'
 
@@ -24,7 +25,7 @@ export function ProjectCard({
   onUpdateTechnology,
 }: ProjectCardProps) {
   return (
-    <div className="w-full p-4 border border-border flex flex-col gap-4 relative">
+    <div className="w-full p-4 border border-border rounded-card bg-surface flex flex-col gap-4 relative">
       <div className="w-full flex items-start gap-2">
         <div className="flex-1 grid grid-cols-2 gap-4">
           <FormField
@@ -55,7 +56,7 @@ export function ProjectCard({
         onChange={(e) => onUpdate('description', e.target.value)}
       />
       <div className="flex flex-col gap-2">
-        <span className="text-sm">Technologies</span>
+        <span className="text-sm font-medium">Technologies</span>
         <div className="flex flex-col gap-2">
           {project.technologies.map((tech, j) => (
             <div key={j} className="flex items-center gap-2">
@@ -66,19 +67,18 @@ export function ProjectCard({
                 value={tech}
                 onChange={(e) => onUpdateTechnology(j, e.target.value)}
               />
-              <button
-                type="button"
+              <RemoveButton
+                label="Remove technology"
                 onClick={() => onRemoveTechnology(j)}
-                className="text-red-500"
-              >
-                <Trash2 size={18} />
-              </button>
+              />
             </div>
           ))}
         </div>
         <Button
           text="Add Technology"
           variants="ghost"
+          size="sm"
+          className="-ml-3"
           icon={<Plus size={16} />}
           iconPosition="left"
           onClick={onAddTechnology}

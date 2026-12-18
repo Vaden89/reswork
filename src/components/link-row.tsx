@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { RemoveButton } from './common/remove-button'
 import { FormField } from './common/form'
 import type { Link } from '#/types/template.type'
 
@@ -11,7 +11,7 @@ interface LinkRowProps {
 
 export function LinkRow({ link, canRemove, onRemove, onUpdate }: LinkRowProps) {
   return (
-    <div className="w-full p-4 border border-border">
+    <div className="w-full p-4 border border-border rounded-card bg-surface">
       <div className="w-full flex items-end gap-2">
         <FormField
           label="Label"
@@ -29,15 +29,7 @@ export function LinkRow({ link, canRemove, onRemove, onUpdate }: LinkRowProps) {
           value={link.url}
           onChange={(e) => onUpdate('url', e.target.value)}
         />
-        {canRemove && (
-          <button
-            type="button"
-            onClick={onRemove}
-            className="text-red-500 mb-1"
-          >
-            <Trash2 size={24} />
-          </button>
-        )}
+        {canRemove && <RemoveButton label="Remove link" onClick={onRemove} />}
       </div>
     </div>
   )

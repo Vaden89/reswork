@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { mobileMenu } from '#/data/constants/menu'
 import { MobileNavLink } from './mobile-nav-link'
 import { AnimatePresence, motion } from 'motion/react'
-import { Button } from '../common/button'
+import { Button, buttonStyles } from '../common/button'
 import { useAuth } from '#/context/auth.context'
 import { authClient } from '#/lib/auth-client'
 
@@ -38,7 +38,13 @@ export const MobileMenu = () => {
 
   return (
     <>
-      <button className="sm:hidden" onClick={() => setIsMenuOpen((p) => !p)}>
+      <button
+        type="button"
+        aria-label="Toogle menu"
+        aria-expanded={isMenuOpen}
+        className="sm:hidden flex size-10 items-center justify-center rounded-control hover:bg-surface-hover"
+        onClick={() => setIsMenuOpen((p) => !p)}
+      >
         <Menu size={20} />
       </button>
       <AnimatePresence>
@@ -47,16 +53,19 @@ export const MobileMenu = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { delay: 0.2, duration: 0.5 } }}
-            className="w-screen h-full bg-neutral fixed inset-0 flex flex-col justify-between p-4 px-3 z-51"
+            className="w-screen h-full bg-canvas fixed inset-0 flex flex-col justify-between p-4 z-(--z-overlay)"
           >
             <div className="w-full flex items-center justify-between">
               <Link to="/">
-                <h1 className="text-3xl font-semibold sm:font-medium">
-                  Res<span className="text-accent">work</span>
-                </h1>
+                <span className="text-heading-3 font-semibold">Reswork</span>
               </Link>
-              <button onClick={() => setIsMenuOpen(false)}>
-                <X size={28} />
+              <button
+                type="button"
+                aria-label="Close menu"
+                className="flex size-10 items-center justify-center rounded-control hover:bg-surface-hover"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <X size={24} />
               </button>
             </div>
             <motion.div
@@ -79,9 +88,11 @@ export const MobileMenu = () => {
             {isAuthenticated ? (
               <div className="border-t pt-5 border-border">
                 <Button
-                  text="LOG OUT"
+                  text="Log out"
+                  variants="danger"
+                  size="lg"
                   onClick={handleLogout}
-                  className="py-3 w-full text-red-500 bg-transparent border border-red-500"
+                  className="w-full"
                 />
               </div>
             ) : (
@@ -97,19 +108,27 @@ export const MobileMenu = () => {
 function GuestFooter({ onClick }: { onClick: () => void }) {
   return (
     <div className="flex flex-col gap-4 pt-5 pb-2 border-t border-border">
-      <span className="text-xs tracking-[0.2em] text-accent">
-        SYNC YOUR RESUMES · 10 FREE AI TOKENS
+      <span className="eyebrow text-accent">
+        Sync your resumes · Free AI tokens
       </span>
       <div className="flex items-center gap-3">
-        <Link to="/sign-up" className="flex-1" onClick={onClick}>
-          <Button text="CREATE ACCOUNT" className="w-full py-3" />
+        <Link
+          to="/sign-up"
+          onClick={onClick}
+          className={buttonStyles({ size: 'lg', className: 'flex-1' })}
+        >
+          Create account
         </Link>
-        <Link to="/login" className="flex-1" onClick={onClick}>
-          <Button
-            text="LOG IN"
-            variants="ghost"
-            className="w-full py-3 border border-primary text-primary"
-          />
+        <Link
+          to="/login"
+          onClick={onClick}
+          className={buttonStyles({
+            variant: 'outline',
+            size: 'lg',
+            className: 'flex-1',
+          })}
+        >
+          Log in
         </Link>
       </div>
     </div>

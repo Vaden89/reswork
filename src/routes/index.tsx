@@ -1,20 +1,24 @@
-import { BenefitsSection } from '#/components/landing/sections/benefits-section'
-import { CorePrinciplesSection } from '#/components/landing/sections/core-principles-section'
+import { AccountSection } from '#/components/landing/sections/account-section'
+import { CTASection } from '#/components/landing/sections/cta-section'
+import { FAQSection } from '#/components/landing/sections/faq-section'
 import { HeroSection } from '#/components/landing/sections/hero-section'
-import { useAuth } from '#/context/auth.context'
+import { ProductFeaturesSection } from '#/components/landing/sections/product-features-section'
+import { TestimonialSection } from '#/components/landing/sections/testimonial-section'
+import { ValuePropositionSection } from '#/components/landing/sections/value-proposition-section.tsx'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({ component: Home })
 
 function Home() {
-  const { user } = useAuth()
-  const isAuthenticated = user?.type === 'authenticated'
-
   return (
     <main className="w-full flex flex-col justify-center items-center">
       <HeroSection />
-      <CorePrinciplesSection />
-      {!isAuthenticated && <BenefitsSection />}
+      <ValuePropositionSection />
+      <ProductFeaturesSection />
+      <TestimonialSection />
+      <AccountSection />
+      <FAQSection />
+      <CTASection />
     </main>
   )
 }

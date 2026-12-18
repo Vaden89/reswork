@@ -1,4 +1,5 @@
-import { Trash2, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
+import { RemoveButton } from '#/components/common/remove-button'
 import { FormField } from '../../common/form'
 import { Button } from '../../common/button'
 import type { TemplateData } from '#/types/template.type'
@@ -26,7 +27,7 @@ export function SkillGroupCard({
   onRemoveSubSkill,
 }: SkillGroupCardProps) {
   return (
-    <div className="w-full p-4 border border-border flex flex-col gap-4">
+    <div className="w-full p-4 border border-border rounded-card bg-surface flex flex-col gap-4">
       <div className="w-full flex items-end gap-2">
         <FormField
           label="Category"
@@ -37,17 +38,11 @@ export function SkillGroupCard({
           onChange={(e) => onUpdateName(e.target.value)}
         />
         {canRemove && (
-          <button
-            type="button"
-            onClick={onRemove}
-            className="text-red-500 mb-1"
-          >
-            <Trash2 size={24} />
-          </button>
+          <RemoveButton label="Remove skill group" onClick={onRemove} />
         )}
       </div>
       <div className="w-full flex flex-col gap-2">
-        <span className="text-sm">Sub-skills</span>
+        <span className="text-sm font-medium">Sub-skills</span>
         <div className="w-full flex flex-col gap-2">
           {skill.sub_skills.map((subSkill, subIndex) => (
             <SkillItemRow
@@ -61,6 +56,8 @@ export function SkillGroupCard({
         <Button
           text="Add Sub-skill"
           variants="ghost"
+          size="sm"
+          className="-ml-3"
           icon={<Plus size={16} />}
           iconPosition="left"
           onClick={onAddSubSkill}

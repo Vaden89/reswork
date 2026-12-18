@@ -11,10 +11,6 @@ export const mobileMenu = [
     label: 'My Resumes',
     path: '/resumes',
   },
-  {
-    label: 'Pricing',
-    path: '/pricing',
-  },
 ]
 
 export const desktopMenu = [
