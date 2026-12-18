@@ -7,9 +7,6 @@ import { useInViewSequence } from '#/hooks/use-in-view-sequence'
 const fieldClassName =
   'block h-3.5 rounded-[3px] bg-surface-hover border border-border'
 
-/**
- * Editor blocks that drop in one by one, then the active block "types" a line.
- */
 export function BlocksIllustration() {
   const scope = useInViewSequence<HTMLDivElement>(async (animate, instant) => {
     await animate(
@@ -42,10 +39,10 @@ export function BlocksIllustration() {
 
       <Block label="Experience" active>
         <span className={cn(fieldClassName, 'w-full')} />
-        <span className="block h-1 rounded-[2px] bg-surface-hover overflow-hidden">
+        <span className="block h-1 rounded-xs bg-surface-hover overflow-hidden">
           <span
             data-typing-bar
-            className="block h-full w-[72%] rounded-[2px] bg-accent origin-left"
+            className="block h-full w-[72%] rounded-xs bg-accent origin-left"
             style={{ transform: 'scaleX(0)' }}
           />
         </span>
