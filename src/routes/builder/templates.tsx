@@ -26,7 +26,7 @@ function RouteComponent() {
     if (!templateContainer.current) return
     const container = templateContainer.current
     const scrollAmount = direction === 'left' ? -1 : 1
-    const card = container.querySelector<HTMLElement>(':scope > div')
+    const card = container.querySelector<HTMLElement>(':scope > button')
     const cardWidth = card?.offsetWidth ?? container.offsetWidth
     container.scrollBy({
       left: scrollAmount * cardWidth + 16,
