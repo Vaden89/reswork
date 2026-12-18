@@ -79,7 +79,7 @@ export const PdfPreviewSection = ({
       </div>
       <div className="flex-1 min-h-0 border-l border-border bg-surface-muted relative">
         {instance.loading && (
-          <div className="absolute top-3 right-3 z-(--z-sticky) pointer-events-none">
+          <div className="absolute top-3 right-3 z-10 pointer-events-none">
             <span className="text-xs text-secondary bg-surface/80 backdrop-blur-sm border border-border rounded-control px-2 py-1">
               Updating preview…
             </span>
