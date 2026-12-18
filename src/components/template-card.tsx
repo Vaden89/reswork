@@ -11,6 +11,7 @@ export function TemplateCard({
 }) {
   return (
     <button
+      role="radio"
       type="button"
       aria-pressed={isSelected}
       className="w-4/5 lg:w-1/3 shrink-0 flex flex-col gap-4 text-left snap-center rounded-card"
@@ -18,7 +19,7 @@ export function TemplateCard({
     >
       <img
         src={template.image}
-        alt={template.label}
+        alt=""
         className={`sm:w-4/5 aspect-auto rounded-card transition-[box-shadow,scale] duration-(--duration-base) ease-out-quint ${
           isSelected
             ? 'ring-2 ring-offset-2 ring-offset-canvas ring-primary scale-[1.02]'
