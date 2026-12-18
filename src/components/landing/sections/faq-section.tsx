@@ -45,7 +45,10 @@ export function FAQSection() {
         </div>
         <p className="max-w-100 text-secondary text-body-lg">
           Can&apos;t find what you need?{' '}
-          <a className="underline text-black underline-offset-2 cursor-pointer">
+          <a
+            href="mailto:isaacshosanya89@gmail.com"
+            className="underline text-black underline-offset-2 cursor-pointer"
+          >
             Contact support
           </a>{' '}
         </p>
