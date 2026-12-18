@@ -74,6 +74,7 @@ function FAQCard({ question, answer }: { question: string; answer: string }) {
   return (
     <div className="border-t border-border py-4">
       <button
+        aria-expanded={isOpen}
         onClick={() => setIsOpen((p) => !p)}
         className="w-full flex items-center justify-between gap-4"
       >
@@ -89,6 +90,7 @@ function FAQCard({ question, answer }: { question: string; answer: string }) {
         />
       </button>
       <div
+        aria-hidden={!isOpen}
         className={cn(
           'grid transition-[grid-template-rows] duration-(--duration-slow) ease-out-quint',
           isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
