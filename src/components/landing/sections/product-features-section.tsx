@@ -40,7 +40,7 @@ export function ProductFeatureCard({
   return (
     <div className="w-full py-12 lg:py-16 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12">
       <div
-        className={`flex flex-col justify-between gap-6 ${idx % 2 == 1 ? 'md:order-1' : 'md:order-2'}`}
+        className={`flex flex-col justify-between gap-6 ${idx % 2 == 1 ? 'sm:order-1' : 'sm:order-2'}`}
       >
         <h3 className="text-heading-2 font-medium">{title}</h3>
         <div className="flex flex-col gap-2">

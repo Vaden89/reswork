@@ -84,7 +84,7 @@ function FAQCard({ question, answer }: { question: string; answer: string }) {
         <Plus
           size={20}
           className={cn(
-            'shrink-0 transition-[rotate_colors] duration-(--duration-base)',
+            'shrink-0 transition-[rotate,colors] duration-(--duration-base)',
             isOpen && 'rotate-45 text-secondary',
           )}
         />

@@ -22,11 +22,11 @@ export function AccountSection() {
           id="account-title"
           className="text-heading-1 font-semibold max-w-[16ch]"
         >
-          Start as a guest. Keep everything with an account.
+          Your resumes, on your device or everywhere you go.
         </h2>
         <p className="text-secondary text-body-lg max-w-lg mt-5">
-          Build and export without signing up. Guest resumes live in this
-          browser; a free account keeps them safe and ready anywhere.
+          Work locally in this browser with full editing and export, or use a
+          free account to back up your resumes and access them across devices.
         </p>
 
         <ul className="flex flex-col mt-8 max-w-lg border-t border-border">

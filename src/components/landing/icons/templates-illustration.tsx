@@ -69,7 +69,7 @@ function SheetEntrance({
 
   return (
     <motion.div
-      className="absolute inset-0 grid place-items-center *:w-[54%] *:aspect-[1/1.3] *:shadow-popover *:transition-transform *:duration-600 *:ease-out-quint)"
+      className="absolute inset-0 grid place-items-center *:w-[54%] *:aspect-[1/1.3] *:shadow-popover *:transition-transform *:duration-600 *:ease-out-quint"
       initial={reduceMotion ? false : { opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}

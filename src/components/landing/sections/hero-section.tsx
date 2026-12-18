@@ -19,12 +19,12 @@ const fadeUp: Variants = {
 
 export const HeroSection = () => {
   return (
-    <section className="w-full h-[70vh] sm:min-h-[calc(100dvh-var(--spacing-nav))] flex flex-col sm:justify-end hero-image">
+    <section className="w-full min-h-[70vh] sm:min-h-[calc(100dvh-var(--spacing-nav))] flex flex-col sm:justify-end hero-image">
       <motion.div
         variants={stagger}
         initial="initial"
         animate="animate"
-        className="page-container flex flex-col gap-6 max-md:mt-20 pb-16"
+        className="page-container flex flex-col gap-6 max-md:mt-20 pb-16 2xl:pb-24"
       >
         <motion.h1
           variants={fadeUp}
