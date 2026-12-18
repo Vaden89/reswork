@@ -40,7 +40,7 @@ export const MobileMenu = () => {
     <>
       <button
         type="button"
-        aria-label="Open menu"
+        aria-label="Toogle menu"
         aria-expanded={isMenuOpen}
         className="sm:hidden flex size-10 items-center justify-center rounded-control hover:bg-surface-hover"
         onClick={() => setIsMenuOpen((p) => !p)}
