@@ -10,10 +10,7 @@ export interface ToastContextProps {
   error: (message: string, title?: string) => void
 }
 
-const ToastContext = createContext<ToastContextProps>({
-  success: () => {},
-  error: () => {},
-})
+const ToastContext = createContext<ToastContextProps | null>(null)
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const toastManager = Toast.createToastManager()
@@ -92,7 +89,7 @@ export function useToast() {
   const ctx = useContext(ToastContext)
 
   if (!ctx) {
-    throw new Error('useToast() must be used withing a <ToastProvider/>')
+    throw new Error('useToast() must be used within a <ToastProvider/>')
   }
   return ctx
 }
