@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useRouterState } from '@tanstack/react-router'
 import { ProfileCard } from '../user/profile-card'
 import { desktopMenu } from '#/data/constants/menu'
 import { MobileMenu } from '../nav/mobile-menu'
@@ -6,9 +6,16 @@ import { buttonStyles } from './button'
 import { useAuth } from '#/context/auth.context'
 
 export const NavBar = () => {
+  const isResumeBuilderRoute = useRouterState({
+    select: (state) =>
+      state.matches.some((match) => match.routeId === '/builder/$id'),
+  })
+
   return (
     <nav className="w-full border-b border-border">
-      <div className="page-container h-nav flex items-center justify-between">
+      <div
+        className={`${isResumeBuilderRoute ? 'w-full px-(--gutter)' : 'page-container'} h-nav flex items-center justify-between`}
+      >
         <Link to="/" className="text-heading-3 font-semibold">
           Reswork
         </Link>
