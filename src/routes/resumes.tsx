@@ -7,6 +7,8 @@ import { formatDate } from '#/utils/date'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Download, Edit, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useToast } from '#/context/toast.context'
+import { downloadResume } from '#/utils/resume'
 
 export const Route = createFileRoute('/resumes')({ component: RouteComponent })
 
@@ -64,7 +66,9 @@ function RouteComponent() {
 
 function ResumeCard({ resume }: { resume: ResumeMetadata }) {
   const { repository } = useDataSource()
+  const [isDownloading, setIsDownloading] = useState(false)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const { success: toastSuccess, error: toastError } = useToast()
 
   useEffect(() => {
     if (!resume.preview) {
@@ -78,6 +82,27 @@ function ResumeCard({ resume }: { resume: ResumeMetadata }) {
 
   const fallbackSrc =
     '/images/template/' + resume.template_id.split('-')[1] + '.webp'
+
+  async function handleDownload() {
+    if (isDownloading) return
+
+    setIsDownloading(true)
+    try {
+      const fullResume = await repository.getResume(resume.id)
+      if (!fullResume) {
+        toastError('Failed to setup resume for download')
+        return
+      }
+
+      await downloadResume(fullResume)
+
+      toastSuccess('Resume downloaded successfully')
+    } catch (error) {
+      toastError('Failed to download resume')
+    } finally {
+      setIsDownloading(false)
+    }
+  }
 
   return (
     <div className="flex flex-col overflow-hidden rounded-card border border-border bg-surface">
@@ -98,7 +123,9 @@ function ResumeCard({ resume }: { resume: ResumeMetadata }) {
           <div className="flex items-center gap-1">
             <button
               type="button"
+              disabled={isDownloading}
               aria-label="Download resume"
+              onClick={() => handleDownload()}
               className={buttonStyles({ variant: 'ghost', size: 'icon-sm' })}
             >
               <Download size={18} />
