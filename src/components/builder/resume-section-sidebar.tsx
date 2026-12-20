@@ -51,7 +51,7 @@ export function ResumeSectionSideBar({
             <button
               type="button"
               key={item.id}
-              aria-current={isActive ? 'page' : undefined}
+              aria-pressed={isActive}
               aria-label={isOpen ? undefined : item.label}
               title={isOpen ? undefined : item.label}
               onClick={() => {

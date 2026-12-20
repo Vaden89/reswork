@@ -2,7 +2,7 @@ import { productFeatures } from '#/data/marketing.ts'
 
 export function ProductFeaturesSection() {
   return (
-    <section className="page-container section-y flex flex-col">
+    <section className="page-container section-y flex flex-col gap-4">
       <h2 className="text-heading-1 font-semibold">Product Features</h2>
       <p className="text-secondary text-body-lg">
         Everything between your first draft and the final resume you send, in

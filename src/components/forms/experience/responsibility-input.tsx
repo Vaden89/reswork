@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { FormTextarea } from '../../common/form'
 import { Sparkles } from 'lucide-react'
 import { RemoveButton } from '#/components/common/remove-button'
@@ -27,6 +27,7 @@ export function ResponsibilityInput({
   const [isTyping, setIsTyping] = useState(false)
   const { error, success } = useToast()
   const isAuthenticated = user?.type === 'authenticated'
+  const tooltipId = useId()
   const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const typingInputRef = useRef<HTMLTextAreaElement>(null)
 
@@ -123,8 +124,10 @@ export function ResponsibilityInput({
                 onClick={handleReqRefinement}
                 className="group relative flex size-7 items-center justify-center rounded-control text-secondary transition-colors hover:bg-accent-soft hover:text-accent"
                 aria-label="Refine with AI"
+                aria-describedby={tooltipId}
               >
                 <Tooltip
+                  id={tooltipId}
                   label={
                     isAuthenticated ? 'Refine with AI' : 'Log in to refine'
                   }
