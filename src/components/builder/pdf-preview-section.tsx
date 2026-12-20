@@ -62,12 +62,11 @@ export const PdfPreviewSection = ({
       className={`${isPreviewVisible ? 'flex' : 'hidden lg:flex'} flex-1 min-h-0 flex-col`}
     >
       <div className="py-2 xl:py-5 px-2 xl:px-4 flex items-center justify-between border-b border-border">
-        <span className="text-lg text-secondary font-medium">LIVE PREVIEW</span>
+        <span className="eyebrow text-secondary">Live preview</span>
         <Button
           text="Export PDF"
-          icon={<Download size={20} />}
+          icon={<Download size={16} />}
           iconPosition="left"
-          className="px-4 text-[13px] py-2"
           onClick={() => {
             if (!instance.url) return
             const a = document.createElement('a')
@@ -78,10 +77,10 @@ export const PdfPreviewSection = ({
           }}
         />
       </div>
-      <div className="flex-1 min-h-0 border-l border-border relative">
+      <div className="flex-1 min-h-0 border-l border-border bg-surface-muted relative">
         {instance.loading && (
-          <div className="absolute top-2 right-2 z-10 pointer-events-none">
-            <span className="text-xs text-secondary bg-white/80 border border-border px-2 py-1">
+          <div className="absolute top-3 right-3 z-10 pointer-events-none">
+            <span className="text-xs text-secondary bg-surface/80 backdrop-blur-sm border border-border rounded-control px-2 py-1">
               Updating preview…
             </span>
           </div>

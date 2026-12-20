@@ -29,4 +29,5 @@ export interface FormSelectProps {
 export interface FormLabelProps {
   required?: boolean
   label: string
+  htmlFor?: string
 }

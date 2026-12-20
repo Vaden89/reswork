@@ -29,6 +29,7 @@ export function ResumeSectionTopBar({
       />
       <Button
         variants="ghost"
+        size="sm"
         text={isPreviewVisible ? 'HIDE PREVIEW' : 'PREVIEW'}
         onClick={() => setIsPreviewVisible(!isPreviewVisible)}
       />
@@ -81,7 +82,9 @@ function SectionDropDown({
       <button
         type="button"
         onClick={() => setIsOpen((p) => !p)}
-        className="flex items-center gap-5"
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        className="flex h-8 items-center gap-5 font-medium"
       >
         <span className="w-24 text-left">{capitalizeFirst(activeSection)}</span>
         <motion.span
@@ -100,14 +103,14 @@ function SectionDropDown({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-10"
+              className="fixed inset-0 z-(--z-dropdown)"
             />
             <motion.div
               variants={listVariant}
               initial="initial"
               animate="animate"
               exit="exit"
-              className="absolute top-full left-0 z-20 mt-2 w-48 origin-top rounded-md border border-border bg-neutral p-2 shadow-lg"
+              className="absolute top-full left-0 z-(--z-dropdown) mt-2 w-48 origin-top rounded-overlay border border-border bg-surface p-2 shadow-popover"
             >
               {RESUME_SECTIONS.map((item) => {
                 const Icon = item.icon
@@ -121,10 +124,10 @@ function SectionDropDown({
                       setActiveSection(item.id)
                       setIsOpen(false)
                     }}
-                    className={`flex w-full items-center gap-3 rounded px-3 py-2.5 text-left transition-colors ${
+                    className={`flex w-full items-center gap-3 rounded-control px-3 py-2.5 text-left text-sm transition-colors ${
                       isActive
                         ? 'bg-primary text-white font-medium'
-                        : 'text-tertiary hover:bg-gray-100'
+                        : 'text-primary hover:bg-surface-hover'
                     }`}
                   >
                     <Icon size={18} className="shrink-0" />

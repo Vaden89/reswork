@@ -1,8 +1,10 @@
+import {
+  FormSectionHeader,
+  FormSubsectionHeader,
+} from '#/components/forms/form-section-header'
 import { useEffect } from 'react'
 import { LinkRow } from '../link-row'
-import { Button } from '../common/button'
 import { FormField } from '../common/form'
-import { Plus } from 'lucide-react'
 import type { FormProps } from '#/types/section-forms.type'
 import { MAX_LINKS } from '#/data/constants/form-defaults'
 
@@ -15,12 +17,10 @@ export const GeneralInfoForm = ({ resumeData, dispatch }: FormProps) => {
 
   return (
     <>
-      <div className="flex flex-col pb-5 border-b border-border">
-        <span className="text-4xl font-semibold">Contact Information</span>
-        <p className="text-sm text-secondary">
-          This is how employers will reach you, Ensure this is accurate.
-        </p>
-      </div>
+      <FormSectionHeader
+        title="Contact Information"
+        description="This is how employers will reach you, Ensure this is accurate."
+      />
       <div className="w-full flex flex-col gap-8 mt-5 pb-8 border-b border-border">
         <div className="grid grid-cols-2 gap-4">
           <FormField
@@ -108,18 +108,11 @@ export const GeneralInfoForm = ({ resumeData, dispatch }: FormProps) => {
         />
       </div>
       <div className="w-full flex flex-col gap-4 mt-5">
-        <div className="w-full flex items-center justify-between">
-          <span className="text-2xl font-medium">Web Links</span>
-          {links.length < MAX_LINKS && (
-            <Button
-              text="Add Link"
-              variants="ghost"
-              icon={<Plus size={20} />}
-              iconPosition="left"
-              onClick={() => dispatch({ type: 'ADD_LINK' })}
-            />
-          )}
-        </div>
+        <FormSubsectionHeader
+          title="Web Links"
+          addLabel={links.length < MAX_LINKS ? 'Add Link' : undefined}
+          onAdd={() => dispatch({ type: 'ADD_LINK' })}
+        />
         <div className="w-full flex flex-col gap-3">
           {links.map((link, i) => (
             <LinkRow

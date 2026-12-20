@@ -33,12 +33,13 @@ const itemVariant: Variants = {
 export const MobileNavLink = ({ link, active, onNavigate }: Props) => {
   return (
     <motion.div variants={itemVariant}>
-      <Link to={link.path} onClick={onNavigate}>
-        <button
-          className={`text-5xl font-semibold ${active ? 'text-black' : 'text-secondary'}`}
-        >
-          {link.label}
-        </button>
+      <Link
+        to={link.path}
+        onClick={onNavigate}
+        aria-current={active ? 'page' : undefined}
+        className={`text-display font-semibold ${active ? 'text-primary' : 'text-secondary'}`}
+      >
+        {link.label}
       </Link>
     </motion.div>
   )

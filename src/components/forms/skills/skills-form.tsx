@@ -1,6 +1,8 @@
+import {
+  FormSectionHeader,
+  FormSubsectionHeader,
+} from '#/components/forms/form-section-header'
 import { useEffect } from 'react'
-import { Plus } from 'lucide-react'
-import { Button } from '../../common/button'
 import { SkillGroupCard } from './skill-group-card'
 import type { FormProps } from '#/types/section-forms.type'
 
@@ -35,23 +37,16 @@ export const SkillsForm = ({ resumeData, dispatch }: FormProps) => {
 
   return (
     <>
-      <div className="flex flex-col pb-5 border-b border-border">
-        <span className="text-4xl font-semibold">Skills</span>
-        <p className="text-sm text-secondary">
-          List your technical and soft skills grouped by category.
-        </p>
-      </div>
+      <FormSectionHeader
+        title="Skills"
+        description="List your technical and soft skills grouped by category."
+      />
       <div className="w-full flex flex-col gap-4 mt-5">
-        <div className="w-full flex items-center justify-between">
-          <span className="text-2xl font-medium">Skill Groups</span>
-          <Button
-            text="Add Skill Group"
-            variants="ghost"
-            icon={<Plus size={20} />}
-            iconPosition="left"
-            onClick={addSkill}
-          />
-        </div>
+        <FormSubsectionHeader
+          title="Skill Groups"
+          addLabel="Add Skill Group"
+          onAdd={addSkill}
+        />
         {skills.map((skill, i) => (
           <SkillGroupCard
             key={i}

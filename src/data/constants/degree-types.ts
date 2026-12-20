@@ -3,6 +3,8 @@ export const DEGREE_TYPES = [
   { value: 'BA', label: 'BA – Bachelor of Arts' },
   { value: 'BEng', label: 'BEng – Bachelor of Engineering' },
   { value: 'BTech', label: 'BTech – Bachelor of Technology' },
+  { value: 'LLB', label: 'LLB – Bachelor of Laws' },
+  { value: 'LLM', label: 'LLM – Master of Laws' },
   { value: 'MSc', label: 'MSc – Master of Science' },
   { value: 'MA', label: 'MA – Master of Arts' },
   { value: 'MEng', label: 'MEng – Master of Engineering' },
