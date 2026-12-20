@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { RemoveButton } from '#/components/common/remove-button'
 import { FormField } from '../../common/form'
 
 export interface SkillItemRowProps {
@@ -17,9 +17,7 @@ export function SkillItemRow({ value, onChange, onRemove }: SkillItemRowProps) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
-      <button type="button" onClick={onRemove} className="text-red-500">
-        <Trash2 size={18} />
-      </button>
+      <RemoveButton label="Remove sub-skill" onClick={onRemove} />
     </div>
   )
 }

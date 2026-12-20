@@ -1,6 +1,8 @@
+import {
+  FormSectionHeader,
+  FormSubsectionHeader,
+} from '#/components/forms/form-section-header'
 import { useEffect } from 'react'
-import { Plus } from 'lucide-react'
-import { Button } from '../../common/button'
 import type { WorkExperience } from '#/types/template.type'
 import type { FormProps } from '#/types/section-forms.type'
 import { WorkExperienceCard } from './work-experience-card'
@@ -43,23 +45,16 @@ export const ExperienceForm = ({ resumeData, dispatch }: FormProps) => {
 
   return (
     <>
-      <div className="flex flex-col pb-5 border-b border-border">
-        <span className="text-4xl font-semibold">Work Experience</span>
-        <p className="text-sm text-secondary">
-          Add your work history starting with the most recent role.
-        </p>
-      </div>
+      <FormSectionHeader
+        title="Work Experience"
+        description="Add your work history starting with the most recent role."
+      />
       <div className="w-full flex flex-col gap-4 mt-5">
-        <div className="w-full flex items-center justify-between">
-          <span className="text-2xl font-medium">Positions</span>
-          <Button
-            text="Add Position"
-            variants="ghost"
-            icon={<Plus size={20} />}
-            iconPosition="left"
-            onClick={addExperience}
-          />
-        </div>
+        <FormSubsectionHeader
+          title="Positions"
+          addLabel="Add Position"
+          onAdd={addExperience}
+        />
         {experiences.map((exp, i) => (
           <WorkExperienceCard
             key={i}

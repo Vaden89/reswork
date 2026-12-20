@@ -5,6 +5,9 @@ import { TemplateCard } from '#/components/template-card'
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useDataSource } from '#/context/data-source.context'
+import { CreateResumeModal } from '#/components/builder/modals/create-resume-modal'
+import type { TemplateData } from '#/types/template.type'
+import { useToast } from '#/context/toast.context'
 
 export const Route = createFileRoute('/builder/templates')({
   component: RouteComponent,
@@ -13,8 +16,8 @@ export const Route = createFileRoute('/builder/templates')({
 function RouteComponent() {
   const navigate = useNavigate()
   const { repository } = useDataSource()
-  const [loading, setLoading] = useState(false)
   const templateContainer = useRef<HTMLDivElement>(null)
+  const { error: toastError } = useToast()
   const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(
     null,
   )
@@ -23,7 +26,7 @@ function RouteComponent() {
     if (!templateContainer.current) return
     const container = templateContainer.current
     const scrollAmount = direction === 'left' ? -1 : 1
-    const card = container.querySelector<HTMLElement>(':scope > div')
+    const card = container.querySelector<HTMLElement>(':scope > button')
     const cardWidth = card?.offsetWidth ?? container.offsetWidth
     container.scrollBy({
       left: scrollAmount * cardWidth + 16,
@@ -31,33 +34,30 @@ function RouteComponent() {
     })
   }
 
-  const handleCreateResume = async () => {
+  const handleCreateResume = async (data?: TemplateData) => {
     if (!selectedTemplateId) return
-    setLoading(true)
     try {
       const rand = crypto.randomUUID().slice(0, 8)
 
       const resume_id = await repository.createResume({
         template_id: selectedTemplateId,
         title: `New Resume-${rand}`,
+        data,
       })
 
       navigate({ to: `/builder/${resume_id}` })
-    } catch (error) {
-      console.log(error)
-    } finally {
-      setLoading(false)
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      toastError(message)
     }
   }
 
   return (
     <main className="w-full flex flex-col justify-center items-center">
-      <section className="w-full max-w-6xl px-4 sm:px-8 xl:px-0 pt-10 sm:py-10 min-[1440px]:py-20">
+      <section className="page-container py-8 sm:py-12 min-[1440px]:py-20">
         <div className="flex flex-col gap-2">
-          <h2 className="text-4xl 2xl:text-6xl font-semibold">
-            Template Gallery
-          </h2>
-          <p className="text-secondary 2xl:text-lg">
+          <h1 className="text-heading-1 font-semibold">Template Gallery</h1>
+          <p className="text-secondary text-body-lg">
             Select a foundation for your professional narrative. Our minimalist,
             editorially-structured <br className="hidden lg:block" /> layouts
             ensure your content remains the focal point.
@@ -80,24 +80,24 @@ function RouteComponent() {
         <div className="w-full flex items-center justify-between px-2 my-4 lg:mb-0">
           <div className="flex gap-2">
             <Button
+              size="icon"
+              variants="outline"
+              aria-label="Previous templates"
               onClick={() => handleScroll('left')}
-              className="py-2 px-3"
               icon={<ArrowLeftIcon size={16} />}
             />
             <Button
+              size="icon"
+              variants="outline"
+              aria-label="Next templates"
               onClick={() => handleScroll('right')}
-              className="py-2 px-3"
               icon={<ArrowRightIcon size={16} />}
             />
           </div>
 
-          <Button
-            iconPosition="right"
-            className="py-2 px-3"
-            onClick={handleCreateResume}
-            icon={<ArrowRightIcon size={16} />}
-            disabled={!selectedTemplateId || loading}
-            text={loading ? 'Loading...' : 'CONTINUE'}
+          <CreateResumeModal
+            createResume={handleCreateResume}
+            selectedTemplateId={selectedTemplateId}
           />
         </div>
       </section>

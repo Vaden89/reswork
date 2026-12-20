@@ -1,33 +1,82 @@
+import { useId } from 'react'
 import type {
   FormFieldProps,
   FormLabelProps,
   FormSelectProps,
+  FormTextareaProps,
 } from '#/types/form.type'
 import { cn } from '#/utils/cn'
+
+const fieldFrame =
+  'w-full flex border border-border bg-surface rounded-control transition-colors duration-(--duration-fast) focus-within:border-primary'
 
 export function FormField({
   name,
   label,
+  type = 'text',
   value,
   classname,
   placeholder,
   inputClassName,
   onChange,
+  extra,
+  required,
 }: FormFieldProps) {
-  const baseStyling =
-    'h-10 border border-border active:border-tertiary focus:border-tertiary bg-white px-4 outline-none'
-  const styling = cn(baseStyling, inputClassName)
+  const id = useId()
 
   return (
-    <div className={cn('w-full flex flex-col gap-1', classname)}>
-      {label && <FormLabel label={label} />}
-      <input
-        name={name}
-        value={value}
-        className={styling}
-        onChange={onChange}
-        placeholder={placeholder}
-      />
+    <div className={cn('w-full flex flex-col gap-1.5', classname)}>
+      {label && <FormLabel htmlFor={id} required={required} label={label} />}
+      <div className={cn(fieldFrame, 'h-10 items-center', inputClassName)}>
+        <input
+          id={id}
+          name={name}
+          value={value}
+          className="h-full min-w-0 flex-1 bg-transparent px-4 outline-none"
+          onChange={onChange}
+          placeholder={placeholder}
+          aria-required={required}
+          type={type}
+        />
+        {extra && (
+          <div className="shrink-0 flex items-center pr-3">{extra}</div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function FormTextarea({
+  label,
+  name,
+  value,
+  classname,
+  inputClassName,
+  placeholder,
+  onChange,
+  extra,
+  required,
+}: FormTextareaProps) {
+  const id = useId()
+
+  return (
+    <div className={cn('w-full flex flex-col gap-1.5', classname)}>
+      {label && <FormLabel htmlFor={id} required={required} label={label} />}
+      <div className={cn(fieldFrame, 'h-full py-2 noscroll', inputClassName)}>
+        <textarea
+          id={id}
+          name={name}
+          value={value}
+          className="min-h-16 field-sizing-content min-w-0 flex-1 bg-transparent px-4 outline-none noscroll resize-none"
+          onChange={onChange}
+          placeholder={placeholder}
+          rows={1}
+          aria-required={required}
+        />
+        {extra && (
+          <div className="shrink-0 self-start pr-3 pt-0.5">{extra}</div>
+        )}
+      </div>
     </div>
   )
 }
@@ -40,13 +89,21 @@ export function FormSelect({
   classname,
   onChange,
 }: FormSelectProps) {
-  const styling =
-    'h-10 border border-border active:border-tertiary focus:border-tertiary bg-white px-4 outline-none'
+  const id = useId()
 
   return (
-    <div className={cn('flex flex-col gap-1', classname)}>
-      <FormLabel label={label} />
-      <select name={name} value={value} className={styling} onChange={onChange}>
+    <div className={cn('flex flex-col gap-1.5', classname)}>
+      <FormLabel htmlFor={id} label={label} />
+      <select
+        id={id}
+        name={name}
+        value={value}
+        className={cn(
+          fieldFrame,
+          'h-10 px-4 outline-none focus:border-primary',
+        )}
+        onChange={onChange}
+      >
         <option value="">Select...</option>
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -58,11 +115,11 @@ export function FormSelect({
   )
 }
 
-function FormLabel({ label, required = true }: FormLabelProps) {
+function FormLabel({ label, required = true, htmlFor }: FormLabelProps) {
   return (
-    <span className="text-sm flex items-center">
+    <label htmlFor={htmlFor} className="text-sm font-medium flex items-center">
       {label}
-      {required && <span className="text-red-500">*</span>}
-    </span>
+      {required && <span className="text-danger">*</span>}
+    </label>
   )
 }
